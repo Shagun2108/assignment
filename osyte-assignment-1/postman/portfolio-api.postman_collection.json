@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Osyte Assignment 1 - Portfolio API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "basicToken", "value": "" },
+    { "key": "institutionalToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Issue Basic Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('basicToken', json.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"accountTier\": \"basic\"}"
+        },
+        "url": "{{baseUrl}}/auth/token"
+      }
+    },
+    {
+      "name": "Issue Institutional Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('institutionalToken', json.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"accountTier\": \"institutional\"}"
+        },
+        "url": "{{baseUrl}}/auth/token"
+      }
+    },
+    {
+      "name": "GET Portfolios",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{institutionalToken}}" }
+        ],
+        "url": "{{baseUrl}}/portfolios"
+      }
+    },
+    {
+      "name": "GET Portfolio JSON Schema",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/meta/schema/portfolio"
+      }
+    },
+    {
+      "name": "Rebalance - Basic (403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{basicToken}}" }
+        ],
+        "url": "{{baseUrl}}/portfolios/pf-001/rebalance"
+      }
+    },
+    {
+      "name": "Rebalance - Institutional (501)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{institutionalToken}}" }
+        ],
+        "url": "{{baseUrl}}/portfolios/pf-003/rebalance"
+      }
+    }
+  ]
+}

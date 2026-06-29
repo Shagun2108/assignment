@@ -1,0 +1,16 @@
+{
+  "services": {
+    "liquidity": {
+      "host": "localhost",
+      "port": 3001,
+      "timeout": 5000,
+      "retries": 2
+    },
+    "operations": {
+      "host": "localhost",
+      "port": 3002,
+      "timeout": 3000,
+      "retries": 1
+    }
+  }
+}

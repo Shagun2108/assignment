@@ -1,0 +1,7 @@
+{
+  "fieldVisibility": {
+    "Holding.costBasis": ["admin", "portfolio_manager"],
+    "Holding.unrealizedPnl": ["admin", "portfolio_manager"],
+    "Asset.internalRating": ["admin"]
+  }
+}

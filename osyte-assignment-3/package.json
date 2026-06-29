@@ -1,0 +1,17 @@
+{
+  "name": "osyte-assignment-3",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "start:capital-call": "npm run start:dev -w @osyte/capital-call-service",
+    "start:liquidity": "npm run start:dev -w @osyte/liquidity-service",
+    "start:operations": "npm run start:dev -w @osyte/operations-service",
+    "start:dashboard": "npm run dev -w @osyte/dashboard",
+    "test": "npm run test --workspaces --if-present"
+  }
+}

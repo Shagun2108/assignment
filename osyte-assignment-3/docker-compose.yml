@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  liquidity-service:
+    build:
+      context: .
+      dockerfile: apps/liquidity-service/Dockerfile
+    ports:
+      - '3001:3001'
+    environment:
+      - PORT=3001
+
+  operations-service:
+    build:
+      context: .
+      dockerfile: apps/operations-service/Dockerfile
+    ports:
+      - '3002:3002'
+    environment:
+      - PORT=3002
+
+  capital-call-service:
+    build:
+      context: .
+      dockerfile: apps/capital-call-service/Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - SERVICES_CONFIG_PATH=/app/services.config.json
+    volumes:
+      - ./services.config.json:/app/services.config.json
+    depends_on:
+      - liquidity-service
+      - operations-service
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    ports:
+      - '3100:3100'
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+    depends_on:
+      - capital-call-service
